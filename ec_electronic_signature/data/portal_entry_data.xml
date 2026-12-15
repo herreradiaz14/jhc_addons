@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="portal_entry_signature_requests" model="portal.entry">
+        <field name="name">Firmas electrónicas</field>
+        <field name="description">Consulta el estado de tus solicitudes de firma electrónica</field>
+        <field name="url">/my/signatures</field>
+        <field name="image" type="bytes" file="web/static/img/e-invoicing.svg"/>
+        <field name="placeholder_count">signature_request_count</field>
+        <field name="category">client_category</field>
+        <field name="sequence" eval="160"/>
+    </record>
+</odoo>

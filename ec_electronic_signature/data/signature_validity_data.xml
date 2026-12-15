@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="signature_validity_1y" model="signature.validity">
+        <field name="name">1 año</field>
+        <field name="sequence">1</field>
+        <field name="duration_value">1</field>
+        <field name="duration_unit">years</field>
+    </record>
+
+    <record id="signature_validity_2y" model="signature.validity">
+        <field name="name">2 años</field>
+        <field name="sequence">2</field>
+        <field name="duration_value">2</field>
+        <field name="duration_unit">years</field>
+    </record>
+
+    <record id="signature_validity_3y" model="signature.validity">
+        <field name="name">3 años</field>
+        <field name="sequence">3</field>
+        <field name="duration_value">3</field>
+        <field name="duration_unit">years</field>
+    </record>
+
+    <record id="signature_validity_4y" model="signature.validity">
+        <field name="name">4 años</field>
+        <field name="sequence">4</field>
+        <field name="duration_value">4</field>
+        <field name="duration_unit">years</field>
+    </record>
+
+    <record id="signature_validity_5y" model="signature.validity">
+        <field name="name">5 años</field>
+        <field name="sequence">5</field>
+        <field name="duration_value">5</field>
+        <field name="duration_unit">years</field>
+    </record>
+
+    <record id="signature_validity_30d" model="signature.validity">
+        <field name="name">30 días</field>
+        <field name="sequence">6</field>
+        <field name="duration_value">30</field>
+        <field name="duration_unit">days</field>
+    </record>
+
+    <record id="signature_validity_15d" model="signature.validity">
+        <field name="name">15 días</field>
+        <field name="sequence">7</field>
+        <field name="duration_value">15</field>
+        <field name="duration_unit">days</field>
+    </record>
+
+    <record id="signature_validity_7d" model="signature.validity">
+        <field name="name">7 días</field>
+        <field name="sequence">8</field>
+        <field name="duration_value">7</field>
+        <field name="duration_unit">days</field>
+    </record>
+</odoo>

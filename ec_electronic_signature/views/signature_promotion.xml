@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PROMOCIONES -->
+    <record id="signature_promotion_view_list" model="ir.ui.view">
+        <field name="name">signature.promotion.list</field>
+        <field name="model">signature.promotion</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="signature_type_id"/>
+                <field name="validity_id"/>
+                <field name="discount_type"/>
+                <field name="promo_value"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="signature_promotion_view_form" model="ir.ui.view">
+        <field name="name">signature.promotion.form</field>
+        <field name="model">signature.promotion</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivada" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nombre de la promoción"/></h1>
+                    </div>
+                    <group>
+                        <group string="Vigencia de la promoción">
+                            <field name="code"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Aplica a">
+                            <field name="signature_type_id" placeholder="Todos los tipos"/>
+                            <field name="validity_id" placeholder="Todas las vigencias"/>
+                        </group>
+                        <group string="Descuento">
+                            <field name="discount_type"/>
+                            <field name="promo_value"/>
+                            <field name="override_cost_to_pay"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="signature_promotion_view_search" model="ir.ui.view">
+        <field name="name">signature.promotion.search</field>
+        <field name="model">signature.promotion</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="filter_current" string="Vigentes"
+                        domain="[('date_start', '&lt;=', context_today().strftime('%Y-%m-%d')), ('date_end', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="inactive" string="Archivadas" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="signature_promotion_action" model="ir.actions.act_window">
+        <field name="name">Promociones</field>
+        <field name="res_model">signature.promotion</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

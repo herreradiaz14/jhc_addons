@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TIPOS DE FIRMA -->
+    <record id="signature_type_view_list" model="ir.ui.view">
+        <field name="name">signature.type.list</field>
+        <field name="model">signature.type</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="ttype"/>
+                <field name="name" column_invisible="True"/>
+                <field name="requires_device"/>
+                <field name="device_cost" invisible="not requires_device"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="signature_type_view_search" model="ir.ui.view">
+        <field name="name">signature.type.search</field>
+        <field name="model">signature.type</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="inactive" string="Archivados" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="signature_type_action" model="ir.actions.act_window">
+        <field name="name">Tipos de firma</field>
+        <field name="res_model">signature.type</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

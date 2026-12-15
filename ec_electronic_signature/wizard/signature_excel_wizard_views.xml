@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_signature_excel_wizard_form" model="ir.ui.view">
+        <field name="name">signature.excel.wizard.form</field>
+        <field name="model">signature.excel.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group string="Filtros de exportación">
+                    <group>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="person_type"/>
+                    </group>
+                    <group>
+                        <field name="state"/>
+                        <field name="user_id"/>
+                    </group>
+                </group>
+                <group string="Opciones de contenido">
+                    <group>
+                        <field name="include_financials"/>
+                    </group>
+                    <group>
+                        <field name="include_tariff_sheet"/>
+                    </group>
+                </group>
+                <div class="alert alert-success" role="status" invisible="not file_data">
+                    El archivo está listo. Haz clic en el nombre para descargarlo.
+                </div>
+                <group invisible="not file_data">
+                    <field name="filename" invisible="1"/>
+                    <field name="file_data" filename="filename" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_export_excel" string="Generar Excel" type="object" class="btn-primary"/>
+                    <button string="Cerrar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_signature_excel_wizard" model="ir.actions.act_window">
+        <field name="name">Exportar a Excel</field>
+        <field name="res_model">signature.excel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

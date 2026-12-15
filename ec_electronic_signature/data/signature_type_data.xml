@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="signature_type_p12" model="signature.type">
+        <field name="ttype">p12</field>
+        <field name="sequence">1</field>
+        <field name="requires_device" eval="False"/>
+        <field name="device_cost" eval="0.0"/>
+    </record>
+
+    <record id="signature_type_token" model="signature.type">
+        <field name="ttype">token</field>
+        <field name="sequence">2</field>
+        <field name="requires_device" eval="True"/>
+        <field name="device_cost" eval="6.0"/>
+    </record>
+</odoo>

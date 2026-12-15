@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- TARIFAS -->
+    <record id="signature_tariff_view_list" model="ir.ui.view">
+        <field name="name">signature.tariff.list</field>
+        <field name="model">signature.tariff</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" decoration-muted="not is_available">
+                <field name="signature_type_id"/>
+                <field name="validity_id"/>
+                <field name="is_renewal"/>
+                <field name="is_available"/>
+                <field name="cost_to_pay"/>
+                <field name="suggested_price"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="signature_tariff_view_search" model="ir.ui.view">
+        <field name="name">signature.tariff.search</field>
+        <field name="model">signature.tariff</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="signature_type_id"/>
+                <field name="validity_id"/>
+                <filter name="filter_new" string="Nuevas" domain="[('is_renewal', '=', False)]"/>
+                <filter name="filter_renewal" string="Renovaciones" domain="[('is_renewal', '=', True)]"/>
+                <separator/>
+                <filter name="filter_unavailable" string="No disponibles" domain="[('is_available', '=', False)]"/>
+                <filter name="inactive" string="Archivadas" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Tipo de firma" context="{'group_by': 'signature_type_id'}"/>
+                    <filter name="group_validity" string="Vigencia" context="{'group_by': 'validity_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="signature_tariff_action" model="ir.actions.act_window">
+        <field name="name">Tarifas</field>
+        <field name="res_model">signature.tariff</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

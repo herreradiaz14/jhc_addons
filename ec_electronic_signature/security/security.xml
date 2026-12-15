@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_signature" model="res.groups.privilege">
+        <field name="name">Firmas electrónicas</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="base.module_category_services"/>
+    </record>
+
+    <record id="group_signature_manager" model="res.groups">
+        <field name="name">Administrador</field>
+        <field name="comment">Gestiona la configuración (tipos, vigencias, tarifas, promociones, proveedores) y recibe las notificaciones de solicitudes enviadas desde el portal.</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_signature"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <!-- Los permisos y las reglas del portal están en ir.access.csv (en Odoo 20 ir.access sustituye a ir.model.access e ir.rule) -->
+</odoo>

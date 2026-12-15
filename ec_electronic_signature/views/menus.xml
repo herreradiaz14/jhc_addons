@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_signature_root" name="Firmas Electrónicas" sequence="50"/>
+    <menuitem id="menu_signature_request" name="Solicitudes" parent="menu_signature_root"
+              action="ec_electronic_signature.signature_request_action" sequence="1"/>
+    <menuitem id="menu_signature_reporting" name="Reportes" parent="menu_signature_root" sequence="2"/>
+    <menuitem id="menu_signature_excel_wizard" name="Exportar solicitudes a Excel" parent="menu_signature_reporting"
+              action="action_signature_excel_wizard" sequence="1"/>
+    <menuitem id="menu_signature_config" name="Configuración" parent="menu_signature_root"
+              sequence="3" groups="ec_electronic_signature.group_signature_manager"/>
+    <menuitem id="menu_signature_type" name="Tipos de firma" parent="menu_signature_config"
+              action="ec_electronic_signature.signature_type_action" sequence="1"/>
+    <menuitem id="menu_signature_validity" name="Vigencias" parent="menu_signature_config"
+              action="ec_electronic_signature.signature_validity_action" sequence="2"/>
+    <menuitem id="menu_signature_tariff" name="Tarifas" parent="menu_signature_config"
+              action="ec_electronic_signature.signature_tariff_action" sequence="3"/>
+    <menuitem id="menu_signature_promotion" name="Promociones" parent="menu_signature_config"
+              action="ec_electronic_signature.signature_promotion_action" sequence="4"/>
+    <menuitem id="menu_signature_provider" name="Proveedores" parent="menu_signature_config"
+              action="ec_electronic_signature.signature_provider_action" sequence="5"/>
+</odoo>

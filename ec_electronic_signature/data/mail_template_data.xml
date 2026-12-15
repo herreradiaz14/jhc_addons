@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_signature_expiring" model="mail.template">
+            <field name="name">Firma electrónica: aviso de caducidad</field>
+            <field name="model_id" ref="model_signature_request"/>
+            <field name="subject">Tu firma electrónica caduca el {{ format_date(object.expiration_date) }}</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or user.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="description">Se envía automáticamente al cliente 30 y 7 días antes de que caduque su firma.</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p>
+        Estimado(a) <strong t-out="object.full_name or ''">Juan Pérez</strong>,
+    </p>
+    <p>
+        Le recordamos que su firma electrónica
+        <strong t-out="object.signature_type_id.name or ''">Archivo P12</strong>
+        (vigencia <t t-out="object.validity_id.name or ''">1 año</t>,
+        solicitud <t t-out="object.name or ''">SF/2026/00001</t>)
+        caduca el <strong t-out="format_date(object.expiration_date) or ''">31/12/2026</strong>.
+    </p>
+    <p>
+        Para evitar interrupciones al firmar sus documentos, le recomendamos renovarla con anticipación.
+        Responda a este correo o contáctenos y con gusto le ayudamos con el proceso de renovación.
+    </p>
+    <p style="margin: 16px 0px;">
+        <a t-att-href="object.get_base_url() + object.get_portal_url()"
+           style="background-color: #875A7B; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;">
+            Ver mi solicitud
+        </a>
+    </p>
+    <p>
+        Saludos cordiales,<br/>
+        <t t-out="object.user_id.company_id.name or user.company_id.name or ''">Mi Empresa</t>
+    </p>
+</div>
+            </field>
+            <field name="lang">{{ object.partner_id.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

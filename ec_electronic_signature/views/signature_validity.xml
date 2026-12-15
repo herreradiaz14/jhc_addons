@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- VIGENCIAS -->
+    <record id="signature_validity_view_list" model="ir.ui.view">
+        <field name="name">signature.validity.list</field>
+        <field name="model">signature.validity</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="duration_value"/>
+                <field name="duration_unit"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="signature_validity_view_search" model="ir.ui.view">
+        <field name="name">signature.validity.search</field>
+        <field name="model">signature.validity</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="inactive" string="Archivados" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="signature_validity_action" model="ir.actions.act_window">
+        <field name="name">Vigencias</field>
+        <field name="res_model">signature.validity</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,16 @@
+id,name,model_id,group_id/id,operation,domain
+access_signature_request_user,Solicitudes de firma: usuarios internos,signature.request,base.group_user,crud,
+access_signature_request_portal,Solicitudes de firma: portal (solo las propias),signature.request,base.group_portal,r,"[('partner_id', 'child_of', [user.commercial_partner_id.id])]"
+access_signature_request_file_user,Archivos de solicitud: usuarios internos,signature.request.file,base.group_user,crud,
+access_signature_request_file_portal,Archivos de solicitud: portal (solo los propios),signature.request.file,base.group_portal,r,"[('request_id.partner_id', 'child_of', [user.commercial_partner_id.id])]"
+access_signature_type_user,Tipos de firma: usuarios internos,signature.type,base.group_user,r,
+access_signature_type_manager,Tipos de firma: administrador,signature.type,ec_electronic_signature.group_signature_manager,crud,
+access_signature_validity_user,Vigencias: usuarios internos,signature.validity,base.group_user,r,
+access_signature_validity_manager,Vigencias: administrador,signature.validity,ec_electronic_signature.group_signature_manager,crud,
+access_signature_tariff_user,Tarifas: usuarios internos,signature.tariff,base.group_user,r,
+access_signature_tariff_manager,Tarifas: administrador,signature.tariff,ec_electronic_signature.group_signature_manager,crud,
+access_signature_promotion_user,Promociones: usuarios internos,signature.promotion,base.group_user,r,
+access_signature_promotion_manager,Promociones: administrador,signature.promotion,ec_electronic_signature.group_signature_manager,crud,
+access_signature_provider_user,Proveedores: usuarios internos,signature.provider,base.group_user,r,
+access_signature_provider_manager,Proveedores: administrador,signature.provider,ec_electronic_signature.group_signature_manager,crud,
+access_signature_excel_wizard_user,Asistente Excel: usuarios internos,signature.excel.wizard,base.group_user,crud,

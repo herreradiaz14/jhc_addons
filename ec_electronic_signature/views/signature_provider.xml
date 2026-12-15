@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- PROVEEDORES -->
+    <record id="signature_provider_view_list" model="ir.ui.view">
+        <field name="name">signature.provider.list</field>
+        <field name="model">signature.provider</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="signature_provider_view_search" model="ir.ui.view">
+        <field name="name">signature.provider.search</field>
+        <field name="model">signature.provider</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="inactive" string="Archivados" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="signature_provider_action" model="ir.actions.act_window">
+        <field name="name">Proveedores</field>
+        <field name="res_model">signature.provider</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

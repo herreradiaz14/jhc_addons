@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_signature_request_template" name="Solicitud de Firma Electrónica">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-9">
+                        <h2 class="mb-3">Solicitud de firma electrónica</h2>
+                        <p class="text-muted">Completa tus datos y adjunta los documentos requeridos.</p>
+
+                        <t t-if="errors">
+                            <div class="alert alert-danger" role="alert">
+                                <ul class="mb-0">
+                                    <t t-foreach="errors" t-as="err">
+                                        <li><t t-out="err"/></li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </t>
+
+                        <form action="/firma/solicitud/enviar" method="post" enctype="multipart/form-data"
+                              class="card p-4 shadow-sm o_signature_request_form" data-captcha="signature_request">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                            <!-- Tipo de Firma y Vigencia -->
+                            <h5 class="mb-3">1. Características de la firma</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo de firma *</label>
+                                    <select name="signature_type_id" class="form-select" required="required">
+                                        <option value="">-- Selecciona --</option>
+                                        <t t-foreach="signature_types" t-as="st">
+                                            <option t-att-value="st.id"
+                                                    t-att-selected="str(st.id) == str(form_data.get('signature_type_id'))">
+                                                <t t-out="st.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Vigencia *</label>
+                                    <select name="validity_id" class="form-select" required="required">
+                                        <option value="">-- Selecciona --</option>
+                                        <t t-foreach="validities" t-as="val">
+                                            <option t-att-value="val.id"
+                                                    t-att-selected="str(val.id) == str(form_data.get('validity_id'))">
+                                                <t t-out="val.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Promoción vigente</label>
+                                    <select name="promotion_id" class="form-select">
+                                        <option value="">Sin promoción</option>
+                                        <t t-foreach="promotions" t-as="pr">
+                                            <option t-att-value="pr.id"
+                                                    t-att-selected="str(pr.id) == str(form_data.get('promotion_id'))">
+                                                <t t-out="pr.name"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end gap-4">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="is_renewal" value="1" id="chkRenewal"
+                                               t-att-checked="'checked' if form_data.get('is_renewal') else None"/>
+                                        <label class="form-check-label" for="chkRenewal">¿Es renovación?</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="include_device" value="1" id="chkDevice"
+                                               t-att-checked="'checked' if form_data.get('include_device') else None"/>
+                                        <label class="form-check-label" for="chkDevice">Incluir dispositivo (token)</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tipo de Persona -->
+                            <h5 class="mb-3">2. Datos del solicitante</h5>
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Tipo de persona *</label>
+                                    <select name="person_type" id="personTypeSelect" class="form-select">
+                                        <t t-foreach="person_types" t-as="pt">
+                                            <option t-att-value="pt[0]"
+                                                    t-att-selected="pt[0] == (form_data.get('person_type') or 'natural')">
+                                                <t t-out="pt[1]"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Cédula (Solicitante / Representante legal) <span class="text-danger" data-required-for="natural">*</span></label>
+                                    <input type="text" name="identification_number" data-required-for="natural" maxlength="10" class="form-control"
+                                           t-att-value="form_data.get('identification_number', '')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombres <span class="text-danger" data-required-for="natural">*</span></label>
+                                    <input type="text" name="first_name" data-required-for="natural" class="form-control"
+                                           t-att-value="form_data.get('first_name', '')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Apellidos <span class="text-danger" data-required-for="natural">*</span></label>
+                                    <input type="text" name="last_name" data-required-for="natural" class="form-control"
+                                           t-att-value="form_data.get('last_name', '')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Correo electrónico *</label>
+                                    <input type="email" name="email" class="form-control" required="required"
+                                           t-att-value="form_data.get('email', '')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Celular *</label>
+                                    <input type="text" name="mobile" class="form-control" required="required"
+                                           t-att-value="form_data.get('mobile', '')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Dirección / Ciudad <span class="text-danger" data-required-for="natural">*</span></label>
+                                    <input type="text" name="address_city" data-required-for="natural" class="form-control"
+                                           t-att-value="form_data.get('address_city', '')"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Código Dactilar (Reverso cédula) <span class="text-danger" data-required-for="natural">*</span></label>
+                                    <input type="text" name="fingerprint_code" data-required-for="natural" maxlength="15" class="form-control"
+                                           t-att-value="form_data.get('fingerprint_code', '')"/>
+                                </div>
+                                <div class="col-md-4" data-visible-for="natural">
+                                    <label class="form-label">¿Tiene RUC?</label>
+                                    <select name="has_ruc" class="form-select">
+                                        <option value="no" t-att-selected="form_data.get('has_ruc') != 'yes'">NO</option>
+                                        <option value="yes" t-att-selected="form_data.get('has_ruc') == 'yes'">SÍ</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-8" data-visible-for="ruc">
+                                    <label class="form-label">Número de RUC (Personal o de Empresa) <span class="text-danger" data-required-for="ruc">*</span></label>
+                                    <input type="text" name="ruc_number" maxlength="13" class="form-control" data-required-for="ruc"
+                                           t-att-value="form_data.get('ruc_number', '')"/>
+                                </div>
+                                <div class="col-12" data-visible-for="company">
+                                    <label class="form-label">Razón social <span class="text-danger" data-required-for="legal_entity">*</span></label>
+                                    <input type="text" name="company_name" class="form-control" data-required-for="legal_entity"
+                                           t-att-value="form_data.get('company_name', '')"/>
+                                </div>
+                            </div>
+
+                            <!-- Documentos Adjuntos-->
+                            <h5 class="mt-4 mb-2">3. Documentos adjuntos</h5>
+                            <p class="text-muted small mb-3">
+                                Formatos permitidos: PDF, JPG o PNG (la selfie solo JPG o PNG). Tamaño máximo: 10 MB por archivo.
+                                <span data-visible-for="company">Para persona jurídica o miembro de empresa son obligatorios: cédula (ambos lados), selfie, RUC y nombramiento.</span>
+                            </p>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Cédula anverso <span class="text-danger" data-required-for="company">*</span></label>
+                                    <input type="file" name="file_id_front" data-required-for="company" class="form-control" accept=".pdf,.jpg,.jpeg,.png"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Cédula reverso <span class="text-danger" data-required-for="company">*</span></label>
+                                    <input type="file" name="file_id_back" data-required-for="company" class="form-control" accept=".pdf,.jpg,.jpeg,.png"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Foto tipo selfie <span class="text-danger" data-required-for="company">*</span></label>
+                                    <input type="file" name="file_selfie" data-required-for="company" class="form-control" accept=".jpg,.jpeg,.png"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Copia RUC actualizado <span class="text-danger" data-required-for="company">*</span></label>
+                                    <input type="file" name="file_ruc_doc" data-required-for="company" class="form-control" accept=".pdf,.jpg,.jpeg,.png"/>
+                                </div>
+                                <div class="col-md-6" data-visible-for="company">
+                                    <label class="form-label">Nombramiento actualizado <span class="text-danger" data-required-for="company">*</span></label>
+                                    <input type="file" name="file_appointment_doc" data-required-for="company" class="form-control" accept=".pdf,.jpg,.jpeg,.png"/>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Otros documentos (máximo 5)</label>
+                                    <input type="file" name="file_other" class="form-control" multiple="multiple" accept=".pdf,.jpg,.jpeg,.png"/>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Observaciones</label>
+                                <textarea name="notes" rows="2" class="form-control"><t t-out="form_data.get('notes', '')"/></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg">Enviar solicitud</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_signature_request_thanks" name="Solicitud Enviada">
+        <t t-call="website.layout">
+            <div class="container py-5 text-center">
+                <div class="alert alert-success d-inline-block text-start p-4">
+                    <h4>¡Solicitud registrada con éxito!</h4>
+                    <p class="mb-1"><strong>Código:</strong> <t t-out="signature_request.name"/></p>
+                    <p class="mb-1"><strong>Solicitante:</strong> <t t-out="signature_request.full_name"/></p>
+                    <p class="mb-1"><strong>Archivos adjuntos:</strong> <t t-out="len(signature_request.file_ids)"/></p>
+                    <p class="mb-0 mt-3">Revisaremos tu solicitud y te contactaremos al correo <strong t-out="signature_request.email"/>.</p>
+                    <p class="mb-0 mt-3">
+                        <a t-att-href="signature_request.get_portal_url()" class="btn btn-primary">Ver el estado de mi solicitud</a>
+                    </p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- =================================================================== -->
+    <!-- PORTAL DEL CLIENTE: /my/signatures                                   -->
+    <!-- =================================================================== -->
+    <template id="portal_signature_state_badge" name="Estado de solicitud de firma">
+        <t t-set="state_classes" t-value="{
+            'draft': 'text-bg-info',
+            'pending_payment': 'text-bg-warning',
+            'in_process': 'text-bg-primary',
+            'issued': 'text-bg-success',
+            'expired': 'text-bg-danger',
+            'cancelled': 'text-bg-secondary',
+        }"/>
+        <span t-attf-class="badge rounded-pill #{state_classes.get(sr.state, 'text-bg-light')}">
+            <span t-field="sr.state"/>
+        </span>
+    </template>
+
+    <template id="portal_my_home_menu_signature" name="Portal: migas de firmas electrónicas"
+              inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'signature_request'"
+                t-attf-class="breadcrumb-item #{'active' if not signature_request else ''}">
+                <a t-if="signature_request" t-attf-href="/my/signatures?{{ keep_query() }}">Firmas electrónicas</a>
+                <t t-else="">Firmas electrónicas</t>
+            </li>
+            <li t-if="page_name == 'signature_request' and signature_request" class="breadcrumb-item active">
+                <t t-out="signature_request.name"/>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_signature_requests" name="Mis solicitudes de firma">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Firmas electrónicas"/>
+            <div class="d-flex justify-content-end my-3">
+                <a href="/firma/solicitud" class="btn btn-primary">
+                    <i class="oi me-1" data-icon="add"/>Nueva solicitud
+                </a>
+            </div>
+            <t t-if="not signature_requests">
+                <p class="alert alert-warning">No tienes solicitudes de firma electrónica.</p>
+            </t>
+            <t t-if="signature_requests" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Solicitud</th>
+                        <th class="d-none d-md-table-cell">Fecha</th>
+                        <th>Firma</th>
+                        <th class="d-none d-md-table-cell">Caduca</th>
+                        <th class="text-end d-none d-sm-table-cell">Total</th>
+                        <th class="text-center">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="signature_requests" t-as="sr">
+                        <tr>
+                            <td><a t-att-href="sr.get_portal_url()" t-out="sr.name"/></td>
+                            <td class="d-none d-md-table-cell"><span t-field="sr.request_date"/></td>
+                            <td>
+                                <t t-out="sr.signature_type_id.name"/> · <t t-out="sr.validity_id.name"/>
+                                <span t-if="sr.is_renewal" class="text-muted small"> (renovación)</span>
+                            </td>
+                            <td class="d-none d-md-table-cell"><span t-field="sr.expiration_date"/></td>
+                            <td class="text-end d-none d-sm-table-cell">
+                                <span t-out="'%.2f' % sr.total_amount"/>
+                            </td>
+                            <td class="text-center"><t t-call="ec_electronic_signature.portal_signature_state_badge"/></td>
+                        </tr>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_my_signature_request" name="Solicitud de firma" inherit_id="portal.portal_sidebar" primary="True">
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <t t-set="sr" t-value="signature_request"/>
+            <t t-set="o_portal_fullwidth_alert" groups="base.group_user">
+                <t t-call="portal.portal_back_in_edit_mode"
+                   backend_url="'/odoo/action-ec_electronic_signature.signature_request_action/%s' % sr.id"/>
+            </t>
+
+            <div class="row mt-3">
+                <!-- Barra lateral -->
+                <t t-set="title">
+                    <h2 class="mb-0" t-out="'%.2f' % sr.total_amount"/>
+                </t>
+                <t t-set="entries">
+                    <div class="d-flex flex-column gap-3 mt-3">
+                        <div>
+                            <h6 class="small text-muted mb-1">Estado</h6>
+                            <t t-call="ec_electronic_signature.portal_signature_state_badge"/>
+                        </div>
+                        <div t-if="sr.expiration_date">
+                            <h6 class="small text-muted mb-1">Caduca el</h6>
+                            <span t-field="sr.expiration_date"/>
+                        </div>
+                        <a t-if="sr.state in ('issued', 'expired')" href="/firma/solicitud" class="btn btn-secondary">
+                            Solicitar renovación
+                        </a>
+                    </div>
+                </t>
+                <t t-call="portal.portal_record_sidebar"
+                   classes.f="col-lg-4 col-xxl-3 d-print-none"
+                   title="title"
+                   entries="entries"/>
+
+                <!-- Contenido -->
+                <div class="col-lg-8 col-xxl-9">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="mb-0">Solicitud <t t-out="sr.name"/></h4>
+                            <t t-call="ec_electronic_signature.portal_signature_state_badge"/>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <h5>Firma</h5>
+                                    <dl class="row mb-0 small">
+                                        <dt class="col-6">Tipo</dt><dd class="col-6" t-out="sr.signature_type_id.name"/>
+                                        <dt class="col-6">Vigencia</dt><dd class="col-6" t-out="sr.validity_id.name"/>
+                                        <dt class="col-6">Renovación</dt><dd class="col-6" t-out="'Sí' if sr.is_renewal else 'No'"/>
+                                        <dt class="col-6">Certificadora</dt><dd class="col-6"><span t-field="sr.certifying_company"/></dd>
+                                        <dt class="col-6">Fecha de solicitud</dt><dd class="col-6"><span t-field="sr.request_date"/></dd>
+                                        <t t-if="sr.issue_date">
+                                            <dt class="col-6">Fecha de emisión</dt><dd class="col-6"><span t-field="sr.issue_date"/></dd>
+                                        </t>
+                                        <t t-if="sr.expiration_date">
+                                            <dt class="col-6">Fecha de caducidad</dt><dd class="col-6"><span t-field="sr.expiration_date"/></dd>
+                                        </t>
+                                        <t t-if="sr.promotion_id">
+                                            <dt class="col-6">Promoción</dt><dd class="col-6" t-out="sr.promotion_id.name"/>
+                                        </t>
+                                        <dt class="col-6">Total</dt><dd class="col-6 fw-bold" t-out="'%.2f' % sr.total_amount"/>
+                                    </dl>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <h5>Solicitante</h5>
+                                    <dl class="row mb-0 small">
+                                        <dt class="col-6">Tipo de persona</dt><dd class="col-6"><span t-field="sr.person_type"/></dd>
+                                        <dt class="col-6">Nombre</dt><dd class="col-6" t-out="sr.full_name"/>
+                                        <t t-if="sr.identification_number">
+                                            <dt class="col-6">Cédula</dt><dd class="col-6" t-out="sr.identification_number"/>
+                                        </t>
+                                        <t t-if="sr.ruc_number">
+                                            <dt class="col-6">RUC</dt><dd class="col-6" t-out="sr.ruc_number"/>
+                                        </t>
+                                        <dt class="col-6">Correo</dt><dd class="col-6 text-break" t-out="sr.email"/>
+                                        <dt class="col-6">Celular</dt><dd class="col-6" t-out="sr.mobile"/>
+                                    </dl>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-2">Documentos adjuntos</h5>
+                            <p t-if="not sr.file_ids" class="text-muted small">No hay documentos adjuntos.</p>
+                            <ul t-else="" class="list-group list-group-flush small">
+                                <t t-foreach="sr.file_ids" t-as="doc">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                        <span>
+                                            <span class="fw-bold" t-field="doc.file_type"/>
+                                            <span class="text-muted ms-1" t-out="doc.filename"/>
+                                        </span>
+                                        <a t-attf-href="/my/signatures/#{sr.id}/file/#{doc.id}#{'?access_token=%s' % access_token if access_token else ''}"
+                                           class="btn btn-sm btn-link">
+                                            <i class="oi me-1" data-icon="download"/>Descargar
+                                        </a>
+                                    </li>
+                                </t>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div id="signature_request_communication" class="mt-4">
+                        <t t-call="portal.message_thread"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
